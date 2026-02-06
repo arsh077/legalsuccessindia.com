@@ -48,8 +48,7 @@ export default function ApplicationLicense() {
 
     setIsSubmitting(true);
     try {
-      // Save lead to service
-      const lead = leadsService.addLead({
+      await leadsService.addLead({
         name: formData.name,
         email: formData.email,
         phone: formData.phone,

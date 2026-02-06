@@ -1,4 +1,17 @@
-// Service to manage leads data
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  updateDoc,
+} from 'firebase/firestore';
+import { db } from './firebase';
+
 interface Lead {
   id: string;
   name: string;
@@ -8,63 +21,90 @@ interface Lead {
   packageType: string;
   submittedAt: string;
   status: 'new' | 'contacted' | 'in-progress' | 'closed';
+  notes?: string;
 }
 
-const LEADS_KEY = 'legal_success_leads';
-
 export const leadsService = {
-  // Add a new lead
-  addLead: (leadData: Omit<Lead, 'id' | 'submittedAt' | 'status'>) => {
-    const leads = leadsService.getAllLeads();
-    const newLead: Lead = {
+  addLead: async (leadData: Omit<Lead, 'id' | 'submittedAt' | 'status'>) => {
+    const payload = {
       ...leadData,
-      id: Date.now().toString(),
+      status: 'new',
+      submittedAt: serverTimestamp(),
+    };
+    const docRef = await addDoc(collection(db, 'leads'), payload);
+    return {
+      ...leadData,
+      id: docRef.id,
       submittedAt: new Date().toISOString(),
       status: 'new',
     };
-    leads.push(newLead);
-    localStorage.setItem(LEADS_KEY, JSON.stringify(leads));
-    return newLead;
   },
 
-  // Get all leads
-  getAllLeads: (): Lead[] => {
-    const stored = localStorage.getItem(LEADS_KEY);
-    return stored ? JSON.parse(stored) : [];
+  getAllLeads: async (): Promise<Lead[]> => {
+    const leadsQuery = query(collection(db, 'leads'), orderBy('submittedAt', 'desc'));
+    const snapshot = await getDocs(leadsQuery);
+    return snapshot.docs.map(docSnap => {
+      const data = docSnap.data() as any;
+      const submittedAt = data.submittedAt?.toDate
+        ? data.submittedAt.toDate().toISOString()
+        : data.submittedAt || new Date().toISOString();
+      return {
+        id: docSnap.id,
+        name: data.name || '',
+        email: data.email || '',
+        phone: data.phone || '',
+        service: data.service || '',
+        packageType: data.packageType || '',
+        submittedAt,
+        status: data.status || 'new',
+        notes: data.notes,
+      };
+    });
   },
 
-  // Get single lead by ID
-  getLeadById: (id: string): Lead | undefined => {
-    const leads = leadsService.getAllLeads();
-    return leads.find(lead => lead.id === id);
+  listenLeads: (onUpdate: (leads: Lead[]) => void) => {
+    const leadsQuery = query(collection(db, 'leads'), orderBy('submittedAt', 'desc'));
+    return onSnapshot(leadsQuery, snapshot => {
+      const items = snapshot.docs.map(docSnap => {
+        const data = docSnap.data() as any;
+        const submittedAt = data.submittedAt?.toDate
+          ? data.submittedAt.toDate().toISOString()
+          : data.submittedAt || new Date().toISOString();
+        return {
+          id: docSnap.id,
+          name: data.name || '',
+          email: data.email || '',
+          phone: data.phone || '',
+          service: data.service || '',
+          packageType: data.packageType || '',
+          submittedAt,
+          status: data.status || 'new',
+          notes: data.notes,
+        };
+      });
+      onUpdate(items);
+    });
   },
 
-  // Update lead status
-  updateLeadStatus: (id: string, status: Lead['status']) => {
-    const leads = leadsService.getAllLeads();
-    const lead = leads.find(l => l.id === id);
-    if (lead) {
-      lead.status = status;
-      localStorage.setItem(LEADS_KEY, JSON.stringify(leads));
-    }
-    return lead;
+  updateLeadStatus: async (id: string, status: Lead['status']) => {
+    await updateDoc(doc(db, 'leads', id), {
+      status,
+      updatedAt: serverTimestamp(),
+    });
   },
 
-  // Delete lead
-  deleteLead: (id: string) => {
-    const leads = leadsService.getAllLeads();
-    const filtered = leads.filter(l => l.id !== id);
-    localStorage.setItem(LEADS_KEY, JSON.stringify(filtered));
+  deleteLead: async (id: string) => {
+    await deleteDoc(doc(db, 'leads', id));
   },
 
-  // Get leads count
-  getLeadsCount: () => {
-    return leadsService.getAllLeads().length;
+  getLeadsCount: async () => {
+    const allLeads = await leadsService.getAllLeads();
+    return allLeads.length;
   },
 
-  // Get new leads count
-  getNewLeadsCount: () => {
-    return leadsService.getAllLeads().filter(l => l.status === 'new').length;
+  getNewLeadsCount: async () => {
+    const allLeads = await leadsService.getAllLeads();
+    return allLeads.filter(l => l.status === 'new').length;
   },
 };
 

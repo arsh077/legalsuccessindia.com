@@ -1,150 +1,141 @@
-
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Legal Success India | Modern Legal Compliance</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Inter', sans-serif;
-        background-color: #ffffff;
-        color: #111111;
-        scroll-behavior: smooth;
-        overflow-x: hidden;
-      }
-      
-      ::selection {
-        background-color: #000;
-        color: #fff;
-      }
+<html lang="en" class="dark">
 
-      /* Studio Lumio Grain Effect */
-      .bg-grain {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 100%;
-        width: 100%;
-        z-index: 5;
-        pointer-events: none;
-        opacity: 0.05;
-        background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Success India | Next-Gen Compliance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            zinc: {
+              850: '#1f2025',
+              900: '#18181b',
+              950: '#09090b',
+            }
+          },
+          animation: {
+            'loading': 'loading-slide 2s linear infinite',
+            'ping-slow': 'ping 3s cubic-bezier(0, 0, 0.2, 1) infinite',
+          },
+          keyframes: {
+            'loading-slide': {
+              '0%': { transform: 'translateX(-100%)' },
+              '100%': { transform: 'translateX(100%)' }
+            }
+          }
+        }
       }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@4.0.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
 
-      /* Legal Watermark Background */
-      .legal-watermark {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 80vw;
-        height: 80vw;
-        max-width: 1000px;
-        max-height: 1000px;
-        z-index: 0;
-        opacity: 0.02; /* Extremely subtle */
-        pointer-events: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='0.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z'/%3E%3Cpath d='m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z'/%3E%3Cpath d='M7 21h10'/%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
-        filter: grayscale(1);
-        animation: slow-float 40s ease-in-out infinite alternate;
-      }
+    /* Experience Hero Styles */
+    .text-outline {
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+      color: transparent;
+    }
 
-      /* Animated Blobs */
-      .blob {
-        position: fixed;
-        width: 800px;
-        height: 800px;
-        border-radius: 50%;
-        filter: blur(140px);
-        z-index: 1;
-        opacity: 0.35;
-        pointer-events: none;
-      }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
 
-      .blob-1 {
-        background: radial-gradient(circle, #f3f4f6 0%, rgba(255,255,255,0) 70%);
-        top: -10%;
-        right: -10%;
-        animation: move-1 25s infinite alternate;
-      }
+    .command-cell {
+      border-left: 2px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
 
-      .blob-2 {
-        background: radial-gradient(circle, #e5e7eb 0%, rgba(255,255,255,0) 70%);
-        bottom: -10%;
-        left: -10%;
-        animation: move-2 30s infinite alternate;
-      }
+    .command-cell:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-left-color: #fff;
+    }
 
-      @keyframes move-1 {
-        from { transform: translate(0, 0) scale(1); }
-        to { transform: translate(-250px, 150px) scale(1.15); }
-      }
+    ::selection {
+      background-color: #fff;
+      color: #000;
+    }
 
-      @keyframes move-2 {
-        from { transform: translate(0, 0) scale(1); }
-        to { transform: translate(250px, -150px) scale(1.25); }
-      }
+    .dark ::selection {
+      background-color: #fff;
+      color: #000;
+    }
 
-      @keyframes slow-float {
-        from { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
-        to { transform: translate(-48%, -52%) rotate(3deg) scale(1.05); }
-      }
+    #root {
+      position: relative;
+      z-index: 10;
+    }
 
-      /* Ensure content stays above animations */
-      #root {
-        position: relative;
-        z-index: 10;
-      }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
 
-      /* Sophisticated scrollbar */
-      ::-webkit-scrollbar {
-        width: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #e5e7eb;
-        border-radius: 10px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #111;
-      }
+    ::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 10px;
+    }
 
-      /* Navigation Item Hover Cubic-Bezier */
-      .magnetic-transition {
-        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-    </style>
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+  </style>
   <script type="importmap">
 {
   "imports": {
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0"
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "lucide-react": "https://esm.sh/lucide-react@0.344.0?external=react",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.22.3?external=react,react-dom",
+    "maplibre-gl": "https://esm.sh/maplibre-gl@4.0.0",
+    "framer-motion": "https://esm.sh/framer-motion@11.0.8?external=react,react-dom",
+    "clsx": "https://esm.sh/clsx",
+    "tailwind-merge": "https://esm.sh/tailwind-merge",
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.16.8?external=react,react-dom,three",
+    "@react-three/drei": "https://esm.sh/@react-three/drei@9.108.3?external=react,react-dom,three,@react-three/fiber",
+    "three": "https://esm.sh/three@0.165.0",
+    "styled-components": "https://esm.sh/styled-components@6.1.8?external=react,react-dom"
   }
 }
 </script>
-<link rel="stylesheet" href="/index.css">
+  <script>
+    // Initialize Theme
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+
 </head>
-  <body>
-    <!-- Background Layers -->
-    <div class="legal-watermark"></div>
-    <div class="bg-grain"></div>
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    
-    <div id="root"></div>
+
+<body class="bg-white text-zinc-900 dark:bg-[#020202] dark:text-zinc-50 transition-colors duration-500">
+  <div id="root"></div>
+  <!-- Entry point script -->
   <script type="module" src="/index.tsx"></script>
 </body>
+
 </html>

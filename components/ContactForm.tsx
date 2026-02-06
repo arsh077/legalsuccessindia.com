@@ -49,13 +49,13 @@ export default function ContactForm() {
 
     setIsSubmitting(true);
     try {
-      // Save to leads service with contact type
-      const contact = leadsService.addLead({
+      await leadsService.addLead({
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
         service: formData.subject,
         packageType: 'Contact Inquiry',
+        notes: formData.message,
       });
 
       // Store info in session storage for thank you page

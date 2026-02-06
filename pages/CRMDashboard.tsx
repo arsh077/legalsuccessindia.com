@@ -11,10 +11,15 @@ export default function CRMDashboard() {
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
-    const allLeads = leadsService.getAllLeads();
-    setLeads(allLeads);
-    filterLeads(allLeads, searchTerm, statusFilter);
+    const unsubscribe = leadsService.listenLeads((items) => {
+      setLeads(items);
+    });
+    return () => unsubscribe();
   }, []);
+
+  useEffect(() => {
+    filterLeads(leads, searchTerm, statusFilter);
+  }, [leads, searchTerm, statusFilter]);
 
   const filterLeads = (
     leadsToFilter: Lead[],
@@ -50,22 +55,16 @@ export default function CRMDashboard() {
     filterLeads(leads, searchTerm, status);
   };
 
-  const handleStatusChange = (leadId: string, newStatus: Lead['status']) => {
-    const updated = leadsService.updateLeadStatus(leadId, newStatus);
-    if (updated) {
-      setLeads(leadsService.getAllLeads());
-      filterLeads(leadsService.getAllLeads(), searchTerm, statusFilter);
-      if (selectedLead?.id === leadId) {
-        setSelectedLead(updated);
-      }
+  const handleStatusChange = async (leadId: string, newStatus: Lead['status']) => {
+    await leadsService.updateLeadStatus(leadId, newStatus);
+    if (selectedLead?.id === leadId) {
+      setSelectedLead({ ...selectedLead, status: newStatus });
     }
   };
 
-  const handleDelete = (leadId: string) => {
+  const handleDelete = async (leadId: string) => {
     if (window.confirm('Are you sure you want to delete this lead?')) {
-      leadsService.deleteLead(leadId);
-      setLeads(leadsService.getAllLeads());
-      filterLeads(leadsService.getAllLeads(), searchTerm, statusFilter);
+      await leadsService.deleteLead(leadId);
       setShowModal(false);
     }
   };
@@ -84,6 +83,7 @@ export default function CRMDashboard() {
   };
 
   const formatDate = (dateString: string) => {
+    if (!dateString) return '-';
     return new Date(dateString).toLocaleDateString('en-US', {
       month: 'short',
       day: 'numeric',

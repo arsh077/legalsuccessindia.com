@@ -37,6 +37,7 @@ export type LeadStatus = 'NEW' | 'CONTACTED' | 'IN_PROGRESS' | 'DOCUMENTATION' |
 
 export interface Lead {
   id: string;
+  trackingId: string; // New field for customer tracking
   name: string;
   email: string;
   phone: string;
